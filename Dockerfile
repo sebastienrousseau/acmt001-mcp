@@ -37,7 +37,7 @@ FROM python:3.15-slim@sha256:94d3426f1def7db4a106a232ac121bfd975393e5dfd40a619b9
 LABEL org.opencontainers.image.title="acmt001-mcp" \
       org.opencontainers.image.description="Model Context Protocol server for the acmt001 ISO 20022 account-management library." \
       org.opencontainers.image.source="https://github.com/sebastienrousseau/acmt001-mcp" \
-      org.opencontainers.image.licenses="Apache-2.0"
+      org.opencontainers.image.licenses="Apache-2.0 OR MIT"
 
 # Non-root user (MCP clients launch the container with stdio; no extra
 # privileges needed).
