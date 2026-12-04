@@ -9,7 +9,9 @@
 -r ci.in
 sphinx>=7,<10
 furo>=2024.1
-myst-parser[linkify]>=3,<6
-sphinx-autodoc-typehints>=3.17.5,<4
+myst-parser[linkify]>=5.2.0,<6
+sphinx-autodoc-typehints>=3.17.7,<4
 sphinx-copybutton>=0.5,<1
 sphinxcontrib-mermaid>=0.9,<3
+# soupsieve < 4.0.0: GHSA-mmhr-3c5m-f64f (transitive, via beautifulsoup4).
+soupsieve>=4.0.0
