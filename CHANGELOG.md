@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.16] - 2026-12-06
+
 ### Fixed
 
 - Reworded the cross-tool imperative in `list_message_types` into a declarative
@@ -21,6 +23,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (#93, #100), `ruff` 0.17.4 (#92, #97), `cyclonedx-bom` 8.0.1 (#94),
   `filelock` 4.2.9 (#95), `dulwich` 1.2.21 (#96), `virtualenv` 21.15.5 (#98),
   `sphinx-autodoc-typehints` 3.17.5 (#99), and `soupsieve` 4.0 (#101).
+- The shared suite conformance file is split by theme into
+  `tests/test_suite_conformance.py` (versioning, the coverage gate, the
+  Python floor) and `tests/test_suite_conformance_tooling.py` (shipped
+  files, toolchain, CI), each within the 500-line file ceiling and each
+  with its own canonical stamp. Every assertion is unchanged;
+  `_dev_spec` is split into helpers to bring it under the complexity
+  ceilings, and a new check fails if either file goes missing.
+- The copy also catches up with the canonical one: the release-workflow
+  check accepts a published GitHub release as well as a tag push, and
+  the scheduled-check test matches `pypi` as a bare word rather than
+  the `pypi.org` hostname, which CodeQL read as URL sanitisation.
 
 ## [0.0.15] - 2026-10-29
 

@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "acmt001-mcp"
-version = "0.0.15"
+version = "0.0.16"
 description = "Model Context Protocol (MCP) server exposing the acmt001 ISO 20022 Account Management library as agent tools."
 authors = ["Sebastien Rousseau <sebastian.rousseau@gmail.com>"]
 license = "Apache-2.0 OR MIT"
@@ -125,7 +125,7 @@ pytest_add_cli_args_test_selection = [
 [tool.black]
 # The vendored conformance test carries a digest of its own bytes,
 # so reformatting it would invalidate the check it exists to make.
-extend-exclude = "tests/test_suite_conformance\\.py"
+extend-exclude = "tests/test_suite_conformance.*\\.py"
 line-length = 79
 target-version = ['py311']
 
@@ -179,7 +179,7 @@ ignore = ["E501"]
 # fallback for the suite's 3.10 floor; with this repository on 3.11 that
 # branch is dead, and the fix belongs in the canonical copy, not here.
 # structured-address-fix (floor 3.12) carries the same ignore.
-"tests/test_suite_conformance.py" = ["UP036"]
+"tests/test_suite_conformance*.py" = ["UP036"]
 
 [tool.ruff.format]
 quote-style = "double"

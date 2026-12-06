@@ -4,7 +4,7 @@
   "title": "acmt001-mcp: ISO 20022 acmt account management messages (account opening and maintenance, IBAN, BIC, LEI)",
   "display_name": "Acmt001 MCP",
   "description": "ISO 20022 account management for AI agents: discover the 34 supported acmt message types, read each type's required fields and input JSON Schema, validate flat records, check IBAN, BIC and LEI identifiers, generate validated acmt XML (account opening and maintenance instructions), and look an LEI up in the live GLEIF register with the optional online extra. 7 tools backed by the shared acmt001.services layer; stdio by default, streamable HTTP and SSE on request; 100% line and branch coverage, fuzzed and mutation-tested tool handlers. Ships with the acmt001 suite at the suite's version.",
-  "version": "0.0.15",
+  "version": "0.0.16",
   "repository": "https://github.com/sebastienrousseau/acmt001-mcp",
   "homepage": "https://acmt001.com",
   "license": "Apache-2.0 OR MIT",

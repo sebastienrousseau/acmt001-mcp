@@ -51,8 +51,6 @@ BASELINE: dict[tuple[str, str, str], float] = {
     ("tests/test_mcp_server.py", "<file>", "lines"): 527,
     # Vendored from the suite with a digest of its own bytes; it changes
     # only when the suite's copy does.
-    ("tests/test_suite_conformance.py", "<file>", "lines"): 656,
-    ("tests/test_suite_conformance.py", "_dev_spec", "cyclomatic"): 12,
 }
 
 
