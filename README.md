@@ -20,9 +20,9 @@ ISO 20022 Account Management library as tools for AI agents and assistants** —
 discover message types, inspect input schemas, validate records and financial
 identifiers, and generate validated XML, all from your favourite MCP client.
 
-> **Latest release: v0.0.15**: 7 MCP tools over stdio, streamable HTTP or
+> **Latest release: v0.0.16**: 7 MCP tools over stdio, streamable HTTP or
 > SSE, all backed by the shared `acmt001.services` layer, for Python 3.11+.
-> Ships in lockstep with `acmt001` 0.0.15; every CI and image install is
+> Ships in lockstep with `acmt001` 0.0.16; every CI and image install is
 > hash-pinned, and the tools are fuzzed. [See what's new →][release-0015]
 
 <p align="center">
@@ -334,7 +334,7 @@ Built on the [`acmt001`][core] ISO 20022 Account Management library and the
 [core]: https://github.com/sebastienrousseau/acmt001
 [lsp]: https://github.com/sebastienrousseau/acmt001-lsp
 [mcp]: https://modelcontextprotocol.io
-[release-0015]: https://github.com/sebastienrousseau/acmt001-mcp/releases/tag/v0.0.15
+[release-0015]: https://github.com/sebastienrousseau/acmt001-mcp/releases/tag/v0.0.16
 [release-005]: https://github.com/sebastienrousseau/acmt001-mcp/releases/tag/v0.0.5
 [release-002]: https://github.com/sebastienrousseau/acmt001-mcp/releases/tag/v0.0.2
 [release-001]: https://github.com/sebastienrousseau/acmt001-mcp/releases/tag/v0.0.1
