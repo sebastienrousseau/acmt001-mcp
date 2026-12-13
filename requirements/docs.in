@@ -14,4 +14,4 @@ sphinx-autodoc-typehints>=3.17.7,<4
 sphinx-copybutton>=0.5,<1
 sphinxcontrib-mermaid>=0.9,<3
 # soupsieve < 4.0.0: GHSA-mmhr-3c5m-f64f (transitive, via beautifulsoup4).
-soupsieve>=4.0.0
+soupsieve>=4.1.4
