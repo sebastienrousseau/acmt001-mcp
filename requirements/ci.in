@@ -19,7 +19,7 @@ anyio>=4.16.0,<5
 httpx2>=2.16.2
 httpcore2>=2.10.0 ; sys_platform != "emscripten"
 pyjwt[crypto]>=2.15.0
-opentelemetry-api>=1.45.2
+opentelemetry-api>=1.46.1
 certifi>=2026.10.19
 # Build backend: the package installs with --no-build-isolation, so
 # poetry-core comes from this tree, pinned by hash, rather than from an
@@ -36,6 +36,6 @@ ruff>=0.17.6,<0.18
 black>=26.3.1
 mypy>=2.4.1,<3.0
 interrogate>=1.7.0
-mutmut>=3.8.1,<4
+mutmut>=3.10.0,<4
 radon>=6.0
 complexipy>=9.0.0
