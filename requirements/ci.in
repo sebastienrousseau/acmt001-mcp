@@ -30,7 +30,7 @@ pytest>=9.2.0,<10.0.0
 pytest-cov>=6.0.0,<8.0.0
 packaging>=26.4
 respx>=0.21,<1
-hypothesis>=6.171.0,<7
+hypothesis>=6.177.1,<7
 # Lint, format, types, docstrings, mutation, complexity.
 ruff>=0.17.7,<0.18
 black>=26.12.0
