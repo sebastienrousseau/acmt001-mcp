@@ -5,7 +5,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.17] - 2026-12-31
+
+### Added
+
+- A manual page, `acmt001-mcp(1)`. `make man` generates it from the
+  parser of the command line, with `scripts/gen_cli_docs.py`; what the
+  parser does not know (exit status, examples) is in
+  `scripts/man_pages.py`. A test compares the page with `--help`, in both
+  directions.
+- `GNUmakefile`: `make install` and `make uninstall` with `PREFIX` and
+  `DESTDIR` for the launcher and its page, as in pain001. `make man-check`,
+  run in CI, installs into an empty folder and fails when a program has
+  no page or `man` gives a warning.
+
+### Changed
+
+- With GNU make, `make install` is now the Unix install. For the Python
+  dependencies, use `make dev` or `poetry install`.
+- Dependency updates folded from Dependabot (#160 to #162, #164 to #178)
+  into `requirements/`: mcp 2.4.1, httpx2 2.18.4 and opentelemetry-api
+  1.46.2 at runtime; hypothesis 6.179.0, mypy 2.5.0 and ruff 0.17.8 in
+  the CI tree; filelock 4.7.0, urllib3 2.8.1 and virtualenv 21.19.0 in the
+  build tree; myst-parser 5.2.1 and sphinx-autodoc-typehints 3.17.13 in
+  the docs tree; pip-licenses 6.0.2; and the action pins. mcp 2.4 writes
+  the JSON text of a tool's answer without spaces; the data is the same.
+- `_cli.build_parser` returns the parser that `_cli.serve` uses, as in
+  bankstatementparser-mcp, so that the manual page comes from it.
+
+### Security
+
+- `docutils >= 0.23.1` in the build tree: earlier releases have
+  GHSA-c3cf-rq9c-2hg9 and GHSA-v94f-35v7-v735.
 
 ## [0.0.16] - 2026-12-06
 

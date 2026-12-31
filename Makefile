@@ -1,4 +1,4 @@
-.PHONY: help install dev test lint format type-check security clean examples doc-coverage complexity mutate docs demo check
+.PHONY: help install man dev test lint format type-check security clean examples doc-coverage complexity mutate docs demo check
 
 # Mutation score floor for the tool handlers: 99.3% (302 of 304) on
 # 2026-09-19; the two survivors only change the case of an HTTP header
@@ -9,13 +9,17 @@ MUTATION_FLOOR ?= 90
 
 PYTHON ?= python3
 POETRY ?= poetry
+MAN_PYTHON ?= $(POETRY) run python
 
 help: ## Show this help message
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
+# GNUmakefile, which GNU make reads first, has the Unix install contract.
+ifndef GNUMAKEFILE_LOADED
 install: ## Install production dependencies
 	$(POETRY) install --only main
+endif
 
 dev: ## Install all dependencies (including dev)
 	$(POETRY) install
@@ -37,6 +41,9 @@ type-check: ## Run mypy type checking
 security: ## Run security scan (bandit)
 	$(POETRY) run bandit -r acmt001_mcp/ -c pyproject.toml 2>/dev/null || \
 		$(POETRY) run bandit -r acmt001_mcp/ -ll
+
+man: ## Generate the manual pages in build/man from the CLI definition
+	$(MAN_PYTHON) scripts/gen_cli_docs.py --out-dir $(or $(BUILD),build)
 
 clean: ## Remove build artifacts and caches
 	rm -rf build/ dist/ *.egg-info .eggs/ docs/_build/ mutants/ .hypothesis/
