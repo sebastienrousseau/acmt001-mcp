@@ -16,5 +16,6 @@ def test_mcp_tools_example_runs(capsys: pytest.CaptureFixture[str]) -> None:
     out = capsys.readouterr().out
     assert "Registered MCP tools:" in out
     assert "'verify_lei_online'" in out
-    assert '"valid": true' in out
+    # mcp 2.4 writes its JSON without a space after the colon.
+    assert '"valid":true' in out.replace('": ', '":')
     assert "<?xml" in out
