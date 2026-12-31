@@ -19,14 +19,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   run in CI, installs into an empty folder and fails when a program has
   no page or `man` gives a warning.
 
-## [0.0.16] - 2026-12-06
-
-### Fixed
-
-- Reworded the cross-tool imperative in `list_message_types` into a declarative
-  scope boundary so every MCP tool description governs only its own tool and
-  clears `passmcp` `catalog.text.shadowing` checks.
-
 ### Changed
 
 - With GNU make, `make install` is now the Unix install. For the Python
@@ -45,6 +37,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `docutils >= 0.23.1` in the build tree: earlier releases have
   GHSA-c3cf-rq9c-2hg9 and GHSA-v94f-35v7-v735.
+
+## [0.0.16] - 2026-12-06
+
+### Fixed
+
+- Reworded the cross-tool imperative in `list_message_types` into a declarative
+  scope boundary so every MCP tool description governs only its own tool and
+  clears `passmcp` `catalog.text.shadowing` checks.
+
+### Changed
+
 - CI and release workflows: `github/codeql-action` 4.39.3 and
   `sigstore/cosign-installer` 4.1.3 (#91).
 - Dependency floors and universal hash-pinned requirement sets: `anyio` 4.16.0
